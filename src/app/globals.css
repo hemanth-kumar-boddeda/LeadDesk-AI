@@ -181,17 +181,60 @@ body {
 }
 /* phone: one column, stacked in story order */
 @media (max-width: 719px) {
+  /* phone: the three cards sit side by side; swipe or tap the tabs to move between them */
   .theater,
   .theater.cinematic {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 0.75rem;
+    display: flex;
     gap: 0.75rem;
+    padding: 0 0.75rem 0.75rem;
+    height: calc(100dvh - 3.25rem);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .theater::-webkit-scrollbar {
+    display: none;
   }
   .theater > * {
-    height: min(40rem, 86dvh);
+    flex: 0 0 100%;
+    min-width: 0;
+    height: 100%;
+    scroll-snap-align: center;
+    overflow-y: auto;
   }
   .theater > :nth-child(3) {
-    height: auto;
+    height: 100%;
+  }
+  .theater {
+    padding-bottom: 0.75rem;
+  }
+}
+.phone-tabs {
+  display: none;
+}
+@media (max-width: 719px) {
+  .phone-tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0.5rem 0.75rem;
+    padding: 0.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 5;
+  }
+  .phone-tabs button {
+    flex: 1;
+    border-radius: 999px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .phone-tabs button[aria-current="true"] {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
   }
 }
 
