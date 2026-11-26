@@ -4,6 +4,7 @@ import { Camera, Globe, MessageCircle, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useDemo } from "@/lib/demo/store";
 import { useAgent } from "@/lib/demo/use-agent";
+import { MOOD_LABEL } from "@/lib/domain/leads";
 import type { Channel } from "@/lib/demo/types";
 import { CallPanel } from "./live-call";
 import { InstagramSim } from "./channels/instagram";
@@ -64,6 +65,7 @@ export function ChannelSimulator() {
   return (
     <section data-testid="zone-chat" className="glass flex min-h-0 flex-col overflow-hidden">
       <ChannelTabs />
+      <MoodChip />
       <div className="mx-3 mb-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[22px] border border-white/[0.07]">
         {channel === "whatsapp" && <WhatsAppSim {...props} />}
         {channel === "website" && <WebsiteSim {...props} />}
@@ -71,5 +73,23 @@ export function ChannelSimulator() {
         {channel === "phone" && <CallPanel />}
       </div>
     </section>
+  );
+}
+
+/** Phones stack the cards, so the mood in the lead card is far below the chat: repeat it here. */
+function MoodChip() {
+  const mood = useDemo((s) => s.lead?.mood);
+  if (!mood) return null;
+  const tone = {
+    negative: "text-danger",
+    hesitant: "text-warning",
+    neutral: "text-dim",
+    positive: "text-success",
+  }[mood];
+  return (
+    <p data-testid="mood-chip" className="mx-3 mb-2 text-[12px] min-[720px]:hidden">
+      <span className="text-dim">Patient mood </span>
+      <span className={`font-medium ${tone}`}>{MOOD_LABEL[mood]}</span>
+    </p>
   );
 }
