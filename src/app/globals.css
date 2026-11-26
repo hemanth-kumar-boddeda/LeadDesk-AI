@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* LeadDesk is dark-only: brand tokens live on :root, no light theme. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-jost);
+  --font-heading: var(--font-jost);
+  --font-mono: var(--font-jetbrains);
+
+  /* brand tokens → utilities (bg-ink, bg-panel, text-bone, ...) */
+  --color-ink: var(--ld-ink);
+  --color-panel: var(--ld-panel);
+  --color-elevated: var(--ld-elevated);
+  --color-line: var(--ld-line);
+  --color-indigo: var(--ld-indigo);
+  --color-glow: var(--ld-glow);
+  --color-success: var(--ld-success);
+  --color-warning: var(--ld-warning);
+  --color-danger: var(--ld-danger);
+  --color-bone: var(--ld-bone);
+  --color-dim: var(--ld-dim);
+
+  /* shadcn semantic tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: dark;
+  --ld-ink: #060812;
+  --ld-panel: #0d1226;
+  --ld-elevated: #141a33;
+  --ld-line: rgba(255, 255, 255, 0.08);
+  /* one accent: a clear voice-assistant blue (token name kept for existing utilities) */
+  --ld-indigo: #3d7bff;
+  --ld-glow: rgba(61, 123, 255, 0.35);
+  --ld-success: #22c55e;
+  --ld-warning: #f59e0b;
+  --ld-danger: #ef4444;
+  --ld-bone: #f2f4f8;
+  --ld-dim: #8b93a7;
+
+  --background: var(--ld-ink);
+  --foreground: var(--ld-bone);
+  --card: var(--ld-elevated);
+  --card-foreground: var(--ld-bone);
+  --popover: var(--ld-elevated);
+  --popover-foreground: var(--ld-bone);
+  --primary: var(--ld-indigo);
+  --primary-foreground: #ffffff;
+  --secondary: var(--ld-elevated);
+  --secondary-foreground: var(--ld-bone);
+  --muted: var(--ld-panel);
+  --muted-foreground: var(--ld-dim);
+  --accent: var(--ld-elevated);
+  --accent-foreground: var(--ld-bone);
+  --destructive: var(--ld-danger);
+  --border: var(--ld-line);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: var(--ld-indigo);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-ink text-bone antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Cinematic mode: ~6% larger everything, still exactly one screen tall. */
+.cinematic {
+  zoom: 1.06;
+  height: calc(100dvh / 1.06);
+}
+
+/* Non-essential UI recedes in cinematic mode. */
+[data-cinematic] [data-dim-cinematic] {
+  opacity: 0.45;
+  transition: opacity 0.4s;
+}
+
+/* Soft frosted surfaces over a quiet aurora, after the reference design. */
+body {
+  background:
+    radial-gradient(70rem 44rem at 12% -8%, rgba(79, 70, 229, 0.28), transparent 60%),
+    radial-gradient(56rem 40rem at 100% 12%, rgba(34, 211, 238, 0.09), transparent 62%),
+    radial-gradient(60rem 44rem at 70% 110%, rgba(139, 92, 246, 0.2), transparent 60%),
+    linear-gradient(160deg, #060812 0%, #0a0f20 55%, #0d1226 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.02),
+    0 30px 70px -34px rgba(0, 0, 0, 0.75);
+}
+
+.glass-soft {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+}
+
+/* ---------- layout: plain CSS so it never depends on generated utilities ---------- */
+.theater {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  height: 100dvh;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+}
+.theater.cinematic {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+}
+/* tablet: two columns, the booking column spans underneath, the page scrolls */
+@media (max-width: 1099px) {
+  .theater,
+  .theater.cinematic {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .theater > * {
+    height: min(46rem, 92dvh);
+  }
+  .theater > :nth-child(3) {
+    grid-column: 1 / -1;
+    height: auto;
+  }
+  .theater > :nth-child(3) [data-testid="calendar-card"] {
+    min-height: 26rem;
+  }
+}
+/* phone: one column, stacked in story order */
+@media (max-width: 719px) {
+  .theater,
+  .theater.cinematic {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+  .theater > * {
+    height: min(40rem, 86dvh);
+  }
+  .theater > :nth-child(3) {
+    height: auto;
+  }
+}
+
+/* ---------- motion ---------- */
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+  }
+}
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(6%, 4%, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(0.95);
+  }
+}
+@keyframes sheen {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora i {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.aurora i:nth-child(1) {
+  width: 46vw;
+  height: 46vw;
+  left: 8%;
+  top: -18%;
+  background: rgba(61, 123, 255, 0.22);
+  animation: drift-a 22s ease-in-out infinite;
+}
+.aurora i:nth-child(2) {
+  width: 38vw;
+  height: 38vw;
+  right: -6%;
+  bottom: -14%;
+  background: rgba(168, 85, 247, 0.17);
+  animation: drift-b 28s ease-in-out infinite;
+}
+.aurora i:nth-child(3) {
+  width: 30vw;
+  height: 30vw;
+  left: -8%;
+  bottom: 4%;
+  background: rgba(236, 72, 153, 0.1);
+  animation: drift-a 34s ease-in-out infinite reverse;
+}
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.05) 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora i,
+  .shimmer {
+    animation: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.theater > * {
+  animation: rise 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.theater > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.theater > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theater > * {
+    animation: none;
+  }
+}
+
+/* room under the last card for the floating Demo Controls button */
+@media (max-width: 1099px) {
+  .theater {
+    padding-bottom: 4.5rem;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
